@@ -15,11 +15,9 @@ public interface TrainMapper {
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "active", constant = "true")
-    @Mapping(target = "stops", ignore = true)
-    @Mapping(target = "totalSeats", source = "totalSeats")
     Train toEntity(TrainCreateRequest request);
 
-    @Mapping(target = "stops", source = "stops")
+
     TrainResponse toResponse(Train train, List<TrainStop> stops);
 
     @Mapping(target = "stationCode", source = "station.code")
