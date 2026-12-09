@@ -12,6 +12,7 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Map;
+import java.util.UUID;
 
 @Slf4j
 @Component
@@ -64,6 +65,10 @@ public class JwtTokenProvider {
         return parseAndValidate(token).get("userId", Long.class);
     }
 
+    public String extractJti(String token){
+        return parseAndValidate(token).getId();
+    }
+
     public long getAccessTokenExpiryMs() {
         return accessTokenExpiryMs;
     }
@@ -74,6 +79,7 @@ public class JwtTokenProvider {
                 .claims(extraClaims)
                 .claim("userId", userId)
                 .subject(email)
+                .id(UUID.randomUUID().toString())
                 .issuedAt(now)
                 .expiration(new Date(now.getTime() + expiryMs))
                 .signWith(secretKey)

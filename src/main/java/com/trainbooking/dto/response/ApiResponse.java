@@ -1,5 +1,6 @@
 package com.trainbooking.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -7,6 +8,12 @@ import java.time.LocalDateTime;
 
 @Getter
 @Builder
+@JsonPropertyOrder({
+        "success",
+        "message",
+        "data",
+        "timestamp"
+})
 public class ApiResponse<T> {
     private final boolean success;
     private final String message;

@@ -1,5 +1,6 @@
 package com.trainbooking.security;
 
+import com.trainbooking.service.RedisTokenService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -24,6 +25,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtTokenProvider tokenProvider;
     private final CustomUserDetailsService userDetailsService;
 
+    private final RedisTokenService redisTokenService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
@@ -31,6 +33,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             String jwt = getJwtFromRequest(request);
 
             if (jwt != null && tokenProvider.isValid(jwt)){
+
+                String jti = tokenProvider.extractJti(jwt);
+                if (redisTokenService.isJtiBlackListed(jti)){
+                    log.warn("Attempted to use blacklisted JET for URI: {}",request.getRequestURI());
+                    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                    response.setContentType("application/json");
+                    response.getWriter().write("{\"success\":false,\"message\":\"Token has been revoked. Please login again.\"}");
+                    return;
+                }
+
                 String email = tokenProvider.extractEmail(jwt);
 
                 UserDetails userDetails = userDetailsService.loadUserByUsername(email);
