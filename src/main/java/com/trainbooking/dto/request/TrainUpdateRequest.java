@@ -1,6 +1,8 @@
+
 package com.trainbooking.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -11,15 +13,13 @@ import java.time.LocalTime;
 @Setter
 public class TrainUpdateRequest {
 
-    @NotBlank
-    @Size(max = 150)
+    @NotBlank(message = "Train name cannot be blank")
+    @Size(
+            min = 3,
+            max = 150,
+            message = "Train name must be between 3 and 150 characters"
+    )
     private String trainName;
-
-    @NotBlank
-    private String source;
-
-    @NotBlank
-    private String destination;
 
     private LocalTime departureTime;
 

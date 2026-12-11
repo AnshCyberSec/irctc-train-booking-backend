@@ -18,6 +18,7 @@ public interface TrainMapper {
     Train toEntity(TrainCreateRequest request);
 
 
+
     TrainResponse toResponse(Train train, List<TrainStop> stops);
 
     @Mapping(target = "stationCode", source = "station.code")
