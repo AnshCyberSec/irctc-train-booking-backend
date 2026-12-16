@@ -14,7 +14,7 @@ import lombok.Setter;
 public class PassengerRequest {
 
     @NotBlank(message = "Passenger name is required")
-    @Size(max = 100)
+    @Size(min = 2, max = 100, message = "Passenger name must be 2-100 characters")
     private String name;
 
     @NotNull(message = "Age is required")
