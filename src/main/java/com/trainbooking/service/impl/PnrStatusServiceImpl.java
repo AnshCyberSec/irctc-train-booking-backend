@@ -54,6 +54,7 @@ public class PnrStatusServiceImpl implements PnrService {
                 .sourceCode(response.getSourceCode())
                 .destinationCode(response.getDestinationCode())
                 .status(response.getStatus())
+                .totalFare(booking.getTotalFare())
                 .passengers(passengerResponses)
                 .build();
     }
