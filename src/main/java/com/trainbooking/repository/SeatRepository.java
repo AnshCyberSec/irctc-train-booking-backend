@@ -65,5 +65,21 @@ public interface SeatRepository extends JpaRepository<Seat, Long> {
     );
 
 
+    @Query("""
+            SELECT COUNT(bs) > 0 FROM BookingSeat bs
+            JOIN bs.booking b
+            WHERE bs.seat.id = :seatId
+              AND b.journeyDate = :journeyDate
+              AND b.status = 'CONFIRMED'
+              AND bs.fromSeq < :destSeq
+              AND bs.toSeq > :sourceSeq
+            """)
+    boolean isSeatBookedForSegment(
+            @Param("seatId") Long seatId,
+            @Param("journeyDate") LocalDate journeyDate,
+            @Param("sourceSeq") Integer sourceSeq,
+            @Param("destSeq") Integer destSeq
+    );
+
 
 }

@@ -38,4 +38,7 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     Optional<Booking> findPnrWithDetails(@Param("pnr") String pnr);
 
     boolean existsByPnr(String pnr);
+
+
+    Optional<Booking> findByIdempotencyKey(String idempotencyKey);
 }
