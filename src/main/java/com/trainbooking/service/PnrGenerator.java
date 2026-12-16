@@ -1,4 +1,5 @@
 package com.trainbooking.service;
 
-public class PnrGenerator {
+public interface PnrGenerator {
+    String generatePnr();
 }

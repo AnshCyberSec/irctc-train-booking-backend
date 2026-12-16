@@ -1,5 +1,6 @@
 package com.trainbooking.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -8,6 +9,18 @@ import java.util.List;
 
 @Getter
 @Builder
+@JsonPropertyOrder({
+        "id",
+        "trainNumber",
+        "trainName",
+        "source",
+        "destination",
+        "departureTime",
+        "arrivalTime",
+        "totalSeats",
+        "active",
+        "stops"
+})
 public class TrainResponse {
 
     private final Long id;

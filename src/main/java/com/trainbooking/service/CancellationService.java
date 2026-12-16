@@ -1,4 +1,7 @@
 package com.trainbooking.service;
 
-public class CancellationService {
+import com.trainbooking.dto.response.BookingResponse;
+
+public interface CancellationService {
+    BookingResponse cancelBooking(String pnr);
 }

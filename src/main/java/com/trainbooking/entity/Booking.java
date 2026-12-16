@@ -14,7 +14,10 @@ import java.util.List;
 @Entity
 @Table(
         name = "bookings",
-        uniqueConstraints = @UniqueConstraint(columnNames = "pnr"),
+        uniqueConstraints ={
+                @UniqueConstraint(columnNames = "pnr"),
+                @UniqueConstraint(columnNames = "idempotency_key")
+        },
         indexes = {
                 @Index(name = "idx_booking_user_created",columnList = "user_id,created_at"),
                 @Index(name = "idx_booking_train_date_status",columnList = "train_id,journey_date,status")
@@ -23,6 +26,9 @@ import java.util.List;
 public class Booking extends BaseEntity{
     @Column(name = "pnr",nullable = false,length = 10)
     private String pnr;
+
+    @Column(name = "idempotency_key",nullable = false,length = 64)
+    private String idempotencyKey;
 
     @ManyToOne(fetch = FetchType.LAZY,optional = false)
     @JoinColumn(name = "user_id",nullable = false)
