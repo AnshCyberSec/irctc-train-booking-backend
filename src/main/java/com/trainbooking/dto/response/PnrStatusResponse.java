@@ -4,6 +4,7 @@ import com.trainbooking.enums.BookingStatus;
 import lombok.Builder;
 import lombok.Getter;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -19,4 +20,5 @@ public class PnrStatusResponse {
     private final String destinationCode;
     private final BookingStatus status;
     private final List<PassengerResponse> passengers;
+    private final BigDecimal totalFare;
 }
